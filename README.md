@@ -39,7 +39,10 @@ mantêm a indentação visual, sem alterar o conteúdo do arquivo.
 - `<leader>uM` (Espaço, u, Shift+m): entrar/sair do modo de leitura com coluna central de 88 caracteres,
   sem números, coluna de sinais ou marcas de espaços.
 - `<leader>z`: modo Zen geral já existente.
-- `:RenderMarkdown preview`: abrir uma prévia ao lado.
+- `<leader>cp` (Espaço, c, p): abrir a prévia renderizada em tela cheia, no estilo do VSCode, numa aba
+  temporária que começa na posição do cursor, sem números nem coluna de sinais, com a árvore de arquivos aberta
+  à esquerda. A linha do cursor continua renderizada, sem revelar a sintaxe. `Esc` (ou `<leader>cp` de novo)
+  fecha a aba e volta ao layout anterior. `:RenderMarkdown preview` abre a prévia original em split ao lado.
 
 `lua/plugins/markdown.lua` configura o renderizador e os atalhos. Nas notas do vault, a interface visual do
 Obsidian foi desativada para evitar duplicação; seus comandos, links e atalhos continuam disponíveis.
