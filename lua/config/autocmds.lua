@@ -7,13 +7,15 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Neovim 0.12 conceals whole Markdown lines (code fences) and links, which breaks line numbers and wrapping.
--- Obsidian notes enable conceal again through obsidian.nvim's enter_note callback.
+-- Keep raw Markdown readable; render-markdown manages conceal while rendering.
 vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("markdown_no_conceal", { clear = true }),
+  group = vim.api.nvim_create_augroup("markdown_reading", { clear = true }),
   pattern = "markdown",
   callback = function()
     vim.opt_local.conceallevel = 0
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.breakindent = true
   end,
 })
 

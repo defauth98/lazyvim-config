@@ -31,6 +31,8 @@ return {
           },
         },
         picker = { name = "snacks.picker" },
+        -- render-markdown handles visual elements, including outside the vault.
+        ui = { enable = false },
         note_id_func = require("obsidian.builtin").title_id,
         -- Evita acrescentar propriedades automaticamente às notas existentes.
         frontmatter = { enabled = false },
@@ -45,7 +47,6 @@ return {
         attachments = { folder = "anexos" },
         callbacks = {
           enter_note = function()
-            vim.wo.conceallevel = 2
             local actions = require("obsidian.actions")
             vim.keymap.set("n", "<CR>", actions.smart_action, {
               buffer = true,

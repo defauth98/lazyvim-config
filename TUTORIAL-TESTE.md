@@ -58,7 +58,13 @@ original ("LazyVim Part 3") está em `/home/defauth/.local/state/nvim-config-bac
   blocos. Ao mover o cursor, a guia do bloco atual fica cinza mais clara, sem animação ou sublinhado.
   Confira também splits e janelas flutuantes: o destaque acompanha a janela atual; os sinais do Git continuam
   visíveis na margem ao alterar linhas de um arquivo rastreado.
-- Markdown: números de linha contínuos e cercas de código visíveis (`conceallevel = 0`).
+- Markdown: títulos, listas, checkboxes, links e citações renderizados, sem alterar o conteúdo do arquivo.
+  `<leader>um` alterna apenas o buffer atual entre renderizado (`conceallevel = 3`) e texto puro (`0`).
+  Inserção mostra a sintaxe; voltar ao normal reativa a renderização.
+- `<leader>uM`: coluna central de 88 caracteres, sem números ou sinais. Parágrafos quebram entre palavras;
+  links longos não devem deixar pontuação isolada no início da linha. Ao sair, números e `breakat` retornam
+  aos valores anteriores. Repetir em split, outra aba e no vault Obsidian; `<CR>` continua seguindo links.
+- Em notas Obsidian, não aparecem ícones duplicados de checkbox/link; comandos de notas continuam disponíveis.
 - Com um único arquivo não há winbar; ao dividir (`sv`), cada janela de arquivo mostra o nome à direita.
 - Com o foco no Neo-tree, a aba no topo continua mostrando o arquivo, não "neo-tree filesystem".
 - Statusline e winbar transparentes; o mini.hipatterns realça cores hex e classes Tailwind.

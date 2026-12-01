@@ -27,6 +27,26 @@ desativados para evitar guias duplicadas. Os indicadores de alterações do GitS
 
 Leader é Espaço; localleader é `\`.
 
+### Leitura de Markdown
+
+Arquivos `.md` são renderizados automaticamente pelo
+[render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim), com títulos, listas,
+checkboxes, links e citações. O fundo transparente do Tokyo Night é preservado. A linha sob o cursor mostra a
+sintaxe para editar; no modo de inserção, o texto puro fica visível. Linhas longas quebram entre palavras e
+mantêm a indentação visual, sem alterar o conteúdo do arquivo.
+
+- `<leader>um` (Espaço, u, m): alternar renderização somente no buffer atual.
+- `<leader>uM` (Espaço, u, Shift+m): entrar/sair do modo de leitura com coluna central de 88 caracteres,
+  sem números, coluna de sinais ou marcas de espaços.
+- `<leader>z`: modo Zen geral já existente.
+- `:RenderMarkdown preview`: abrir uma prévia ao lado.
+
+`lua/plugins/markdown.lua` configura o renderizador e os atalhos. Nas notas do vault, a interface visual do
+Obsidian foi desativada para evitar duplicação; seus comandos, links e atalhos continuam disponíveis.
+Durante o modo de leitura, `breakat` usa somente espaços e tabs para evitar quebras na pontuação de URLs
+ocultas no Neovim 0.12; o valor anterior é restaurado ao sair.
+Reabra o Neovim após instalar/restaurar os plugins com `:Lazy restore`.
+
 ### Navegação
 
 - `<C-d>` / `<C-u>`: rolar meia página e centralizar o cursor.
@@ -133,8 +153,8 @@ Durante o review (atalhos padrão do Octo, com localleader `\`):
   mensagem abre numa janela flutuante com borda arredondada e 50 colunas (~450 px, com quebra de linha; alarga se a mensagem inteira não couber acima nem abaixo do cursor), que
   fecha ao mover o cursor; ela não abre por cima de
   hover ou assinatura.
-- Markdown abre com `conceallevel = 0`, para não esconder cercas de código e links (o que quebrava a numeração e a
-  quebra de linhas). Notas do vault Obsidian voltam a usar `conceallevel = 2`.
+- Markdown usa `conceallevel = 3` durante a renderização e `0` para edição/texto puro, inclusive no vault
+  Obsidian. Os atalhos e o ajuste de quebra de links estão na seção de leitura de Markdown.
 
 ---
 
