@@ -64,6 +64,19 @@ return {
   opts = function(_, opts)
     opts.filesystem = opts.filesystem or {}
     opts.filesystem.group_empty_dirs = false
+    -- Show dotfiles and gitignored items by default (VS Code-like):
+    -- tracked dotfiles render normally, while gitignored items and .git stay visible but dimmed.
+    opts.filesystem.filtered_items = vim.tbl_deep_extend("force", opts.filesystem.filtered_items or {}, {
+      visible = true,
+      hide_dotfiles = false,
+      hide_gitignored = true,
+      hide_hidden = false,
+      hide_by_name = {
+        ".git",
+        ".DS_Store",
+        "thumbs.db",
+      },
+    })
 
     opts.buffers = opts.buffers or {}
     opts.buffers.group_empty_dirs = false

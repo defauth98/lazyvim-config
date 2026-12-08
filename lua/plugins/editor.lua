@@ -19,6 +19,15 @@ return {
   },
   {
     "folke/snacks.nvim",
-    opts = { dashboard = { enabled = true, preset = { header = "LazyVim • Developer Workflows" } } },
+    opts = {
+      dashboard = { enabled = true, preset = { header = "LazyVim • Developer Workflows" } },
+      picker = {
+        sources = {
+          files = { hidden = true },
+          grep = { hidden = true },
+          grep_word = { hidden = true },
+        },
+      },
+    },
   },
 }

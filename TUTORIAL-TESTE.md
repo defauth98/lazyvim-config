@@ -19,7 +19,10 @@ original ("LazyVim Part 3") está em `/home/defauth/.local/state/nvim-config-bac
 - `<leader>hd`: num hunk com linhas longas, a prévia inline quebra tanto as linhas atuais quanto as removidas.
   Redimensionar o split recalcula a quebra; mover o cursor fecha a prévia sem modificar o arquivo.
 - `<leader><space>`: buscar arquivo e abrir numa nova aba; `<C-p>` / `;f`: abrir na aba atual (`<leader>ff` não existe mais).
-- `;f` encontra arquivos ocultos (ex.: `.prettierrc.json`); `;r` busca texto também neles.
+- `<leader><space>`, `<C-p>`, `;f`, `<C-f>`, `<leader>/` e `;r` incluem arquivos ocultos por padrão (ex.: `.prettierrc.json`);
+  `<M-i>` inclui também ignorados pelo `.gitignore`.
+- No Neo-tree, dotfiles rastreados aparecem normalmente, e pastas/arquivos ignorados pelo `.gitignore` (ex.: `node_modules`,
+  `.env`) e `.git` aparecem visíveis e esmaecidos como no VS Code (`H` oculta/reexibe esses itens filtrados).
 - `;;` reabre o último picker; `;b` buffers (vai à janela que já mostra o arquivo); `;e` diagnósticos; `;n` notificações;
   `;h` hunks do Git; `;c` chamadas recebidas pelo LSP.
 - `<leader>/`: buscar texto com o Snacks Picker.

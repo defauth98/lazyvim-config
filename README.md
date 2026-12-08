@@ -54,10 +54,10 @@ Reabra o Neovim após instalar/restaurar os plugins com `:Lazy restore`.
 
 - `<C-d>` / `<C-u>`: rolar meia página e centralizar o cursor.
 - `n` / `N`: próximo/anterior resultado de busca, centralizado.
-- `<leader><space>`: buscar arquivos e abrir o escolhido numa nova aba (se já estiver aberto em outra aba, ela é
-  focada). Toda aba nova aberta com um arquivo (este atalho, `:tabedit` etc.) já mostra o Neo-tree com o arquivo
-  revelado, mantendo o foco no arquivo.
-- `<C-p>`: buscar arquivos e abrir na aba/janela atual.
+- `<leader><space>`: buscar arquivos (inclui ocultos) e abrir o escolhido numa nova aba (se já estiver aberto em outra
+  aba, ela é focada). Toda aba nova aberta com um arquivo (este atalho, `:tabedit` etc.) já mostra o Neo-tree com o
+  arquivo revelado, mantendo o foco no arquivo.
+- `<C-p>`: buscar arquivos (inclui ocultos) e abrir na aba/janela atual.
 
 ### Pickers com `;`
 
@@ -72,7 +72,9 @@ sozinho.
 - `;n`: histórico de notificações.
 - `;h`: listar trechos alterados pelo Git (hunks).
 - `;c`: chamadas recebidas da função sob o cursor (LSP). Com um único resultado, salta direto para ele.
-- `<C-f>`: buscar texto no projeto (live grep).
+- `<C-f>`: buscar texto no projeto (live grep, inclui ocultos). Nos pickers de arquivos e grep do Snacks, arquivos
+  ocultos ficam visíveis por padrão (`.git` e ignorados pelo `.gitignore` continuam filtrados; `<M-i>` alterna ignorados
+  e `<M-h>` alterna ocultos).
 - `<leader>j`: Flash (pular para qualquer posição visível). O `s` do Flash fica livre para os atalhos de janela.
 - `te`: nova aba já com o Neo-tree aberto na raiz do projeto do arquivo atual (ou no cwd fora de Git); `<Tab>` /
   `<C-Tab>`: próxima/anterior aba.
@@ -231,6 +233,9 @@ mensagens de conclusão ficam ocultas; erros, avisos e diagnósticos continuam v
   diretório atual, sem status Git e mostrando arquivos ignorados.
 - Uma pasta `.git` vazia ou inválida não faz o explorador subir para uma raiz incorreta.
 - Pastas vazias não são agrupadas; abas de fonte (winbar/statusline) ocultas.
+- Arquivos/pastas ocultos (dotfiles) e itens ignorados pelo `.gitignore` ficam visíveis por padrão: dotfiles rastreados
+  aparecem com destaque normal, enquanto itens ignorados pelo Git e `.git` aparecem esmaecidos (como no VS Code; `H`
+  alterna a exibição dos itens filtrados).
 - `o`: abrir; `Y`: copiar caminho com menu (absoluto, relativo ao cwd ou à home, nome, nome sem extensão, extensão).
 
 ### [`octo.nvim`](https://github.com/pwntester/octo.nvim) — GitHub integrado
