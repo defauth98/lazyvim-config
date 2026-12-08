@@ -55,6 +55,8 @@ return {
               },
             },
             javascript = {
+              -- Keep JS LSP features (goto definition, hover, completion) without TS diagnostics; ESLint/Biome handle JS checks.
+              validate = { enable = false },
               suggest = { completeFunctionCalls = false },
               tsserver = { experimental = { enableProjectDiagnostics = false } },
             },

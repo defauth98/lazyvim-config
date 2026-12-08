@@ -274,6 +274,8 @@ mensagens de conclusão ficam ocultas; erros, avisos e diagnósticos continuam v
 
 ### TypeScript (`vtsls`)
 
+- Em arquivos `.js`/`.jsx`, o `vtsls` mantém autocomplete, hover, `gd`, referências e rename, mas com diagnósticos
+  desativados (`javascript.validate.enable = false`) para não exibir erros de TypeScript — a validação fica com ESLint/Biome.
 - Heap do tsserver limitado a 8192 MiB (8 GiB), em vez do padrão de 3072 MiB, para projetos grandes. É um teto por
   processo, não uma reserva imediata de RAM. Após alterar esse limite, reinicie o Neovim.
 - Ao iniciar outro `tsconfig`, o indicador de inicialização anterior do vtsls é encerrado. Isso evita mensagens
