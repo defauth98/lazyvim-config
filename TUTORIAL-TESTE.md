@@ -50,10 +50,20 @@ original ("LazyVim Part 3") está em `/home/defauth/.local/state/nvim-config-bac
 ## LSP
 
 - Em um arquivo `.tsx` de projeto com ESLint, `:lua =vim.tbl_map(function(c) return c.name end, vim.lsp.get_clients({ bufnr = 0 }))`
-  mostra apenas `vtsls` e `eslint` (mais `tailwindcss` em projetos Tailwind).
+  mostra apenas `vtsls`, `eslint` e `emmet_language_server` (mais `tailwindcss` em projetos Tailwind).
 - `<leader>ce` aplica as correções do ESLint; salvar formata com Prettier e depois aplica o "fix all".
 - Em um projeto com Biome (Kolab), o ESLint não inicia.
 - Em um Markdown fora de projeto, o Marksman não usa a home como raiz.
+
+## Emmet e Autocomplete
+
+- Em arquivos `.html`, `.jsx` e `.tsx`, `emmet_language_server` anexa ao buffer; em `.css`, `.scss`, `.js` e `.ts`, ele não anexa.
+- Em `.html`, digitar `div` ou `h2` e aceitar com `<Tab>` expande a tag e posiciona o cursor entre as tags (`<div>|</div>`), sem deixar sessão interativa de snippet ativa.
+- Em `.jsx` e `.tsx`, abreviações como `Card`, `Card.p-4>h2`, `Card/` e `ul>li*2` expandem usando `className`, preservando a indentação da linha atual em expansões multi-linha e posicionando o cursor no primeiro ponto de edição (`$1` ou `$0`, como em `a` ou `img`).
+- Em `.tsx` com um componente já importado no escopo, o ranking padrão do `vtsls` é mantido sem sugestões parciais ruidosas do Emmet; selecionar a sugestão Emmet com `<C-j>` e aceitar com `<Tab>` funciona normalmente.
+- Com o menu do `blink.cmp` aberto (mesmo com ghost text do Supermaven visível), `<Tab>` aceita o item selecionado ou o primeiro item da lista.
+- Com o menu fechado (ou após `<C-e>`), `<Tab>` continua avançando snippets standalone do `mini.snippets`, aceitando sugestões inline do Supermaven ou executando a tabulação padrão.
+- `<C-j>`, `<C-k>`, `<CR>` e `<C-y>` mantêm o comportamento anterior.
 
 ## Interface
 

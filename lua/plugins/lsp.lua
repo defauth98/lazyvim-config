@@ -20,6 +20,19 @@ return {
             },
           },
         },
+        emmet_language_server = {
+          filetypes = { "html", "javascriptreact", "typescriptreact" },
+          capabilities = {
+            textDocument = {
+              -- Emmet precisa de snippetSupport para posicionar o cursor dentro das tags expandidas.
+              completion = { completionItem = { snippetSupport = true } },
+            },
+          },
+          init_options = {
+            showExpandedAbbreviation = "always",
+            showAbbreviationSuggestions = false,
+          },
+        },
         vtsls = {
           handlers = {
             ["$/progress"] = function(err, params, ctx, config)
